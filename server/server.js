@@ -1,12 +1,17 @@
 const express = require('express');
 const cors = require('cors');
+const connectDB = require('./config/db'); // 1. Import the connection
+require('dotenv').config(); // 2. Import and run dotenv
+
+// 3. Connect to database
+connectDB();
 
 const app = express();
-const PORT = process.env.PORT || 5001; // Use 5001 to avoid React's 3000
+const PORT = process.env.PORT || 5001; 
 
 // Middleware
-app.use(cors()); // Allows cross-origin requests
-app.use(express.json()); // Allows us to parse JSON in request bodies
+app.use(cors()); 
+app.use(express.json()); 
 
 // Simple test route
 app.get('/', (req, res) => {
